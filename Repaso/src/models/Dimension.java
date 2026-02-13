@@ -10,7 +10,6 @@ public class Dimension {
         this.alto = alto;
     }
 
-    //Parametos
     public Dimension() {
         this(0, 0);
     }
