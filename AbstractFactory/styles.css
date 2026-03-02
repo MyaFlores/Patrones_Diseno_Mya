@@ -1,0 +1,624 @@
+/* --- Variables Globales --- */
+:root {
+    /* Velocidades */
+    --transition-speed: 0.3s;
+    --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Sombras */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.15);
+    
+    /* Bordes */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 30px;
+}
+
+/* --- Reset y Estilos Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    transition: background 0.5s ease;
+}
+
+/* --- Tipografía --- */
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   SELECTOR DE TEMAS MEJORADO
+   ============================================ */
+.theme-switcher {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: all var(--transition-speed) ease;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.theme-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.theme-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.theme-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Botones específicos con mejor contraste */
+.theme-btn[data-theme="dark"] { 
+    background: linear-gradient(135deg, #2c3e50, #3498db); 
+    color: white; 
+}
+
+.theme-btn[data-theme="light"] { 
+    background: white; 
+    color: #2c3e50; 
+    border: 2px solid #e0e0e0;
+}
+
+.theme-btn[data-theme="cyber"] { 
+    background: linear-gradient(45deg, #ff00ff, #00ffff);
+    color: #0a0a0a;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.theme-btn[data-theme="retro"] { 
+    background: #bdbdbd;
+    color: #000;
+    border: 3px outset #fff;
+    border-radius: 0;
+    font-family: 'Courier New', monospace;
+    box-shadow: 3px 3px 0 #000;
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL DEL FORMULARIO
+   ============================================ */
+#form-container {
+    min-width: 380px;
+    max-width: 520px;
+    width: 100%;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    transition: all var(--transition-speed) ease;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   FAMILIA LIGHT - MINIMALISTA MODERNO
+   ============================================ */
+.container-light {
+    background: white;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.container-light h3 { 
+    color: #2c3e50;
+    border-left: 4px solid #3498db;
+    padding-left: 15px;
+}
+
+.in-light {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #eef2f6;
+    border-radius: var(--radius-md);
+    background-color: #f8fafc;
+    font-size: 1rem;
+    transition: all var(--transition-speed);
+}
+
+.in-light:focus {
+    outline: none;
+    border-color: #3498db;
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+}
+
+.btn-light {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    letter-spacing: 0.5px;
+}
+
+.btn-light:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+}
+
+.btn-light:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   FAMILIA DARK - SOFISTICADO TECNOLÓGICO
+   ============================================ */
+.container-dark {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.container-dark h3 { 
+    color: #e0e0e0;
+    border-bottom: 2px solid #4facfe;
+    padding-bottom: 10px;
+}
+
+.in-dark {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 1rem;
+    transition: all var(--transition-speed);
+}
+
+.in-dark::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.in-dark:focus {
+    outline: none;
+    border-color: #4facfe;
+    box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.1);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.btn-dark {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: #1a1a2e;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    letter-spacing: 1px;
+}
+
+.btn-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+}
+
+/* ============================================
+   FAMILIA CYBERPUNK - GLASSMORPHISM NEON
+   ============================================ */
+/* Fondo dinámico para cyber */
+body.cyber-active {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    position: relative;
+}
+
+body.cyber-active::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 0, 255, 0.1) 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(0, 255, 255, 0.1) 0%, transparent 30%);
+    pointer-events: none;
+}
+
+.container-cyber {
+    background: rgba(10, 10, 20, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 0, 255, 0.3);
+    box-shadow: 
+        0 8px 32px rgba(31, 38, 135, 0.37),
+        0 0 0 1px rgba(0, 255, 255, 0.3),
+        0 0 20px rgba(255, 0, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.container-cyber::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent,
+        rgba(255, 0, 255, 0.3),
+        transparent 30%
+    );
+    animation: rotate 4s linear infinite;
+}
+
+.container-cyber::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: rgba(10, 10, 20, 0.8);
+    border-radius: calc(var(--radius-lg) - 2px);
+    z-index: 0;
+}
+
+.container-cyber > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.container-cyber h3 {
+    color: #fff;
+    text-shadow: 
+        0 0 10px #ff00ff,
+        0 0 20px #00ffff;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.in-cyber {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 0, 255, 0.5);
+    border-radius: var(--radius-md);
+    color: #0ff;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    text-shadow: 0 0 5px #0ff;
+    transition: all var(--transition-speed);
+}
+
+.in-cyber::placeholder {
+    color: rgba(0, 255, 255, 0.3);
+    text-shadow: none;
+}
+
+.in-cyber:focus {
+    outline: none;
+    border-color: #0ff;
+    box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.3),
+        inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.btn-cyber {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #0ff;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: #0ff;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    text-shadow: 0 0 5px #0ff;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cyber::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-cyber:hover::before {
+    left: 100%;
+}
+
+.btn-cyber:hover {
+    background: #0ff;
+    color: #0a0a0a;
+    box-shadow: 
+        0 0 30px #0ff,
+        0 0 60px rgba(0, 255, 255, 0.5);
+    transform: scale(1.02);
+}
+
+/* ============================================
+   FAMILIA RETRO - WINDOWS 95 MEJORADO
+   ============================================ */
+.container-retro {
+    background: #c0c0c0;
+    border: 3px outset #ffffff;
+    box-shadow: 5px 5px 0 #404040;
+    border-radius: 0;
+    padding: 30px;
+    font-family: 'Courier New', 'MS Sans Serif', monospace;
+    position: relative;
+}
+
+.container-retro::before {
+    content: '■';
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    color: #404040;
+    font-size: 20px;
+}
+
+.container-retro h3 {
+    font-family: 'Courier New', 'MS Sans Serif', monospace;
+    background: #000080;
+    color: white;
+    padding: 8px 12px;
+    margin: -30px -30px 20px -30px;
+    font-size: 1.2rem;
+    text-align: left;
+    border-bottom: 2px solid #fff;
+}
+
+.in-retro {
+    width: 100%;
+    padding: 8px 10px;
+    background-color: #fff;
+    border: 3px inset #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.in-retro:focus {
+    outline: 2px solid #000080;
+    border-color: #000080;
+}
+
+.btn-retro {
+    padding: 10px 25px;
+    background-color: #c0c0c0;
+    border: 3px outset #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s;
+    box-shadow: 2px 2px 0 #404040;
+}
+
+.btn-retro:hover {
+    background-color: #d0d0d0;
+}
+
+.btn-retro:active {
+    border: 3px inset #fff;
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+/* ============================================
+   COMPONENTES ADICIONALES
+   ============================================ */
+/* Resultado */
+.result-box {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 15px;
+    transition: all var(--transition-speed);
+}
+
+/* Historial */
+.history-container {
+    max-width: 520px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.history-list {
+    list-style: none;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-sm);
+}
+
+.history-list li {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-list li:last-child {
+    border-bottom: none;
+}
+
+/* Estadísticas */
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    padding: 15px;
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+/* ============================================
+   ANIMACIONES ADICIONALES
+   ============================================ */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px #ff00ff; }
+    50% { box-shadow: 0 0 20px #ff00ff, 0 0 30px #00ffff; }
+    100% { box-shadow: 0 0 5px #ff00ff; }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 15px;
+    }
+    
+    h2 {
+        font-size: 1.6rem;
+    }
+    
+    .theme-switcher {
+        padding: 12px 15px;
+    }
+    
+    .theme-btn {
+        padding: 10px 20px;
+        font-size: 0.8rem;
+    }
+    
+    #form-container {
+        min-width: 300px;
+        padding: 25px;
+    }
+    
+    .container-retro::before {
+        display: none;
+    }
+    
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .theme-switcher {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .theme-btn {
+        width: 100%;
+    }
+    
+    #form-container {
+        min-width: 260px;
+        padding: 20px;
+    }
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.text-center { text-align: center; }
+.mt-2 { margin-top: 20px; }
+.mb-2 { margin-bottom: 20px; }
+.w-100 { width: 100%; }
