@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory Method - Mensajes</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .container {
+            max-width: 600px;
+            margin-top: 50px;
+        }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+    </style>
+</head>
+<body>
+    <div class="container text-center">
+        <h1 class="mb-4">Patrón Factory Method</h1>
+        <p class="mb-4">Ambos botones van a llamar al mismo método pero crean diferentes tipos de mensajes, usamos Bootstrap para el diseño y logica</p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <!-- Botón para crear Toast -->
+            <button id="btnToast" class="btn btn-primary">
+                <i class="bi bi-bell"></i> Mostrar Toast
+            </button>
+            
+            <!-- Botón para crear Alert -->
+            <button id="btnAlert" class="btn btn-success">
+                <i class="bi bi-exclamation-triangle"></i> Mostrar Alert
+            </button>
+        </div>
+    </div>
+    
+    <!-- Contenedor para los toasts -->
+    <div class="toast-container"></div>
+    
+    <!-- Bootstrap JS y Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Nuestros archivos JavaScript -->
+    <script src="ToastMensaje.js"></script>
+    <script src="AlertMensaje.js"></script>
+    <script src="MensajeFactory.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
